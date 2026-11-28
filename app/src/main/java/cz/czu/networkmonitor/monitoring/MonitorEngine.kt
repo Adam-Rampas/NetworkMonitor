@@ -8,28 +8,15 @@ class MonitorEngine(context: Context) {
 
     suspend fun check(target: MonitorTarget): MonitorResult {
 
-        val checker: NetworkChecker
+        val perimeter = perimeterDetector.detect()
 
-        checker = when (target.type) {
-            MonitorTargetType.PING -> {
-                PingChecker()
-            }
-
-            MonitorTargetType.HTTP -> {
-                HttpChecker()
-            }
-
-            MonitorTargetType.DNS -> {
-                DnsChecker()
-            }
+        val checker: NetworkChecker = when (target.type) {
+            MonitorTargetType.PING -> PingChecker()
+            MonitorTargetType.HTTP -> HttpChecker()
+            MonitorTargetType.DNS -> DnsChecker()
         }
 
         val result = checker.checkNetwork(target)
-
-        val perimeter = perimeterDetector.detect()
-
-        return result.copy(
-            networkPerimeter = perimeter
-        )
+        return result.copy(networkPerimeter = perimeter)
     }
 }

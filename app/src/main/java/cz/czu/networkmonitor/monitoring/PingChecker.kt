@@ -7,6 +7,12 @@ import java.io.IOException
 import java.util.concurrent.TimeUnit
 
 class PingChecker : NetworkChecker {
+    /**
+     * Kontroluje dostupnost cílové adresy pomocí příkazu ping.
+     *
+     * @param target MonitorTarget obsahující adresu, kterou chceme ověřit.
+     * @return MonitorResult s výsledkem kontroly.
+     */
     override  suspend fun checkNetwork(target: MonitorTarget): MonitorResult = withContext(Dispatchers.IO){
         val address = target.address.trim()
 

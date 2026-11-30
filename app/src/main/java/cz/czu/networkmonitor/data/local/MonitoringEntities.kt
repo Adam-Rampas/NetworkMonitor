@@ -62,7 +62,6 @@ data class MeasurementEntity(
 
     val monitorCheckId: Long,
 
-    // Kopie údajů kontroly platných při měření; historie tak zůstane srozumitelná po úpravě adresy.
     val type: MonitorTargetType,
     val address: String,
 

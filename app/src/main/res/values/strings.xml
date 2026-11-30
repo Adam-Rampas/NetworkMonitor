@@ -1,3 +1,24 @@
 <resources>
     <string name="app_name">NetworkMonitor</string>
+    <string name="target_name_hint">Název služby</string>
+    <string name="address_hint">URL nebo hostname, např. https://www.kiv.zcu.cz</string>
+    <string name="interval_hint">Interval v minutách</string>
+    <string name="http_check">HTTP/HTTPS</string>
+    <string name="ping_check">Ping</string>
+    <string name="dns_check">DNS</string>
+    <string name="save_target">Uložit službu</string>
+    <string name="run_checks">Spustit uložené kontroly</string>
+    <string name="default_interval">15</string>
+    <string name="validation_name">Zadej název služby.</string>
+    <string name="validation_address">Zadej URL nebo hostname.</string>
+    <string name="validation_interval">Interval musí být celé číslo větší než nula.</string>
+    <string name="validation_check_type">Vyber alespoň jeden typ kontroly.</string>
+    <string name="validation_http_url">Pro HTTP/HTTPS zadej úplnou URL včetně http:// nebo https://.</string>
+    <string name="validation_host">Z adresy se nepodařilo určit hostname.</string>
+    <string name="target_saved">Služba „%1$s“ byla uložena (ID %2$d).</string>
+    <string name="no_enabled_checks">Nejsou uloženy žádné aktivní kontroly.</string>
+    <string name="operation_error">Chyba: %1$s</string>
+    <string name="measurement_result">%1$s — %2$s, odezva: %3$s, síť: %4$s</string>
+    <string name="response_time_value">%1$.1f ms</string>
+    <string name="response_time_missing">nezměřena</string>
 </resources>

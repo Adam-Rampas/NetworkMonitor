@@ -1,6 +1,7 @@
     package cz.czu.networkmonitor.monitoring
 
     import android.os.SystemClock
+    import kotlinx.coroutines.CancellationException
     import kotlinx.coroutines.Dispatchers
     import kotlinx.coroutines.withContext
     import java.io.IOException
@@ -66,6 +67,9 @@
                     status = MonitorStatus.UNAVAILABLE,
                     error = "DNS záznam nenalezen: ${e.message}"
                 )
+            }
+            catch (e: CancellationException) {
+                throw e
             }
             catch (e: Exception){
                 result(

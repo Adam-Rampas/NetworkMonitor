@@ -88,7 +88,7 @@ class MonitoringRepository(
             MeasurementEntity(
                 monitorCheckId = check.id,
                 type = check.type,
-                address = check.address,
+                address = result.target,
                 status = result.status,
                 responseTimeMs = result.responseTimeMs,
                 networkPerimeter = result.networkPerimeter,

@@ -102,13 +102,13 @@ class HttpChecker : NetworkChecker {
         catch (e: SocketTimeoutException) {
             result(
                 status = MonitorStatus.UNAVAILABLE,
-                error = "Časový limit vypršel"
+                error = "Časový limit vypršel: ${e.message ?: "bez dalších podrobností"}"
             )
         }
         catch (e: IOException) {
             result(
                 status = MonitorStatus.ERROR,
-                error = "Chyba při provádění HTTP požadavku "
+                error = "Chyba při HTTP požadavku: ${e.message ?: e.javaClass.simpleName}"
             )
         } finally {
             connection?.disconnect()

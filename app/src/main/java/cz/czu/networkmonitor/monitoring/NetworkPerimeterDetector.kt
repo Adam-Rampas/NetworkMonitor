@@ -34,8 +34,8 @@ class NetworkPerimeterDetector(context: Context) {
             return NetworkPerimeter.INTERNAL
         }
 
-        //pokud neni adresa z interni site, vratime EXTERNAL
-        return NetworkPerimeter.EXTERNAL
+        // Absence známé interní adresy sama o sobě nepotvrzuje externí připojení.
+        return NetworkPerimeter.UNKNOWN
     }
 
     /**

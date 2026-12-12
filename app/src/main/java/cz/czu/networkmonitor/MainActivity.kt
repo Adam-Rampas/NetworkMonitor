@@ -20,10 +20,11 @@ import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.google.android.material.textfield.MaterialAutoCompleteTextView
 import cz.czu.networkmonitor.data.local.MonitoringDatabase
 import cz.czu.networkmonitor.ui.services.ServiceAdapter
+import cz.czu.networkmonitor.ui.services.AddServiceFragment
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 
-class MainActivity : AppCompatActivity() {
+class MainActivity : AppCompatActivity(), AddServiceFragment.Listener {
     private lateinit var bottomNavigation: BottomNavigationView
     private var screenJob: Job? = null
     private val addServiceBackCallback = object : OnBackPressedCallback(false) {
@@ -61,6 +62,13 @@ class MainActivity : AppCompatActivity() {
     private fun showScreen(itemId: Int, title: CharSequence?) {
         addServiceBackCallback.isEnabled = false
         screenJob?.cancel()
+
+        supportFragmentManager.findFragmentById(R.id.screenContainer)?.let { fragment ->
+            supportFragmentManager.beginTransaction()
+                .remove(fragment)
+                .commitNow()
+        }
+
         val container = findViewById<FrameLayout>(R.id.screenContainer)
         container.removeAllViews()
 
@@ -103,28 +111,26 @@ class MainActivity : AppCompatActivity() {
 
     private fun showAddServiceScreen() {
         screenJob?.cancel()
+
         val container = findViewById<FrameLayout>(R.id.screenContainer)
         container.removeAllViews()
-
-        val addServiceView = layoutInflater.inflate(R.layout.fragment_add_service, container, false)
-        container.addView(addServiceView)
         addServiceBackCallback.isEnabled = true
 
-        addServiceView.findViewById<MaterialToolbar>(R.id.addServiceToolbar)
-            .setNavigationOnClickListener {
-                showServicesScreen()
-            }
-        addServiceView.findViewById<View>(R.id.cancelAddServiceButton).setOnClickListener {
-            showServicesScreen()
-        }
-
-        val intervalInput = addServiceView.findViewById<MaterialAutoCompleteTextView>(R.id.serviceIntervalInput)
-        intervalInput.setSimpleItems(R.array.monitoring_intervals)
-        intervalInput.setText(resources.getStringArray(R.array.monitoring_intervals)[0], false)
+        supportFragmentManager.beginTransaction()
+            .replace(R.id.screenContainer, AddServiceFragment())
+            .commitNow()
     }
 
     private fun showServicesScreen() {
         val servicesItem = bottomNavigation.menu.findItem(R.id.nav_services)
         showScreen(servicesItem.itemId, servicesItem.title)
+    }
+
+    override fun onAddServiceCancelled() {
+        showServicesScreen()
+    }
+
+    override fun onAddServiceSaved() {
+        showServicesScreen()
     }
 }

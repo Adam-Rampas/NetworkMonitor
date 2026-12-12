@@ -24,5 +24,8 @@
     <string name="service_no_address">Adresa není nastavena</string>
     <string name="service_checks_disabled">Kontroly vypnuté</string>
     <string name="service_status_unknown">Stav zatím neznámý</string>
+    <string name="service_detail_last_check_pending">Poslední kontrola: zatím neproběhla</string>
+    <string name="service_detail_target_missing">Služba nebyla nalezena.</string>
+    <string name="service_detail_no_checks">Pro tuto službu nejsou nastavené žádné kontroly.</string>
     <string name="screen_placeholder">%1$s\nObsah obrazovky zatím není doplněn.</string>
 </resources>

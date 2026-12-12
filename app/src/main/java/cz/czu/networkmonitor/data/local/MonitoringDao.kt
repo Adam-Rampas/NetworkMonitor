@@ -44,6 +44,10 @@ interface MonitoringDao {
     @Query("SELECT * FROM targets WHERE enabled = 1 ORDER BY name")
     fun observeTargetsWithChecks(): Flow<List<TargetWithChecks>>
 
+    @Transaction
+    @Query("SELECT * FROM targets WHERE id = :targetId")
+    fun observeTargetWithChecks(targetId: Long): Flow<TargetWithChecks?>
+
     @Query(
         """
         SELECT * FROM measurements

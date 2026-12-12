@@ -4,4 +4,7 @@
     <color name="white">#FFFFFFFF</color>
     <color name="service_button">#2D5B9A</color>
     <color name="service_status_unknown">#8290A3</color>
+    <color name="detail_text_primary">#17243A</color>
+    <color name="detail_text_secondary">#64748B</color>
+    <color name="detail_divider">#E1E6EF</color>
 </resources>

@@ -21,13 +21,14 @@ import com.google.android.material.textfield.MaterialAutoCompleteTextView
 import cz.czu.networkmonitor.data.local.MonitoringDatabase
 import cz.czu.networkmonitor.ui.services.ServiceAdapter
 import cz.czu.networkmonitor.ui.services.AddServiceFragment
+import cz.czu.networkmonitor.ui.services.ServiceDetailFragment
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 
 class MainActivity : AppCompatActivity(), AddServiceFragment.Listener {
     private lateinit var bottomNavigation: BottomNavigationView
     private var screenJob: Job? = null
-    private val addServiceBackCallback = object : OnBackPressedCallback(false) {
+    private val secondaryScreenBackCallback = object : OnBackPressedCallback(false) {
         override fun handleOnBackPressed() {
             showServicesScreen()
         }
@@ -45,7 +46,7 @@ class MainActivity : AppCompatActivity(), AddServiceFragment.Listener {
         }
 
         bottomNavigation = findViewById(R.id.bottomNavigation)
-        onBackPressedDispatcher.addCallback(this, addServiceBackCallback)
+        onBackPressedDispatcher.addCallback(this, secondaryScreenBackCallback)
         bottomNavigation.setOnItemSelectedListener { item ->
             showScreen(item.itemId, item.title)
             true
@@ -60,7 +61,7 @@ class MainActivity : AppCompatActivity(), AddServiceFragment.Listener {
     }
 
     private fun showScreen(itemId: Int, title: CharSequence?) {
-        addServiceBackCallback.isEnabled = false
+        secondaryScreenBackCallback.isEnabled = false
         screenJob?.cancel()
 
         supportFragmentManager.findFragmentById(R.id.screenContainer)?.let { fragment ->
@@ -88,7 +89,7 @@ class MainActivity : AppCompatActivity(), AddServiceFragment.Listener {
     }
 
     private fun showServices(screen: View) {
-        val adapter = ServiceAdapter()
+        val adapter = ServiceAdapter(::showServiceDetail)
         val recyclerView = screen.findViewById<RecyclerView>(R.id.servicesRecyclerView)
         val emptyState = screen.findViewById<TextView>(R.id.emptyServicesText)
 
@@ -114,10 +115,20 @@ class MainActivity : AppCompatActivity(), AddServiceFragment.Listener {
 
         val container = findViewById<FrameLayout>(R.id.screenContainer)
         container.removeAllViews()
-        addServiceBackCallback.isEnabled = true
+        secondaryScreenBackCallback.isEnabled = true
 
         supportFragmentManager.beginTransaction()
             .replace(R.id.screenContainer, AddServiceFragment())
+            .commitNow()
+    }
+
+    private fun showServiceDetail(targetId: Long) {
+        screenJob?.cancel()
+        findViewById<FrameLayout>(R.id.screenContainer).removeAllViews()
+        secondaryScreenBackCallback.isEnabled = true
+
+        supportFragmentManager.beginTransaction()
+            .replace(R.id.screenContainer, ServiceDetailFragment.newInstance(targetId))
             .commitNow()
     }
 

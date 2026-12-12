@@ -11,7 +11,7 @@ import cz.czu.networkmonitor.R
 import cz.czu.networkmonitor.data.local.TargetWithChecks
 import cz.czu.networkmonitor.monitoring.MonitorTargetType
 
-class ServiceAdapter :
+class ServiceAdapter(private val onServiceClick: (Long ) -> Unit) :
     ListAdapter<TargetWithChecks, ServiceAdapter.ServiceViewHolder>(DIFF_CALLBACK) {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ServiceViewHolder {
@@ -21,8 +21,9 @@ class ServiceAdapter :
     }
 
     override fun onBindViewHolder(holder: ServiceViewHolder, position: Int) {
-        holder.bind(getItem(position))
+        holder.bind(getItem(position), onServiceClick)
     }
+
 
     class ServiceViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
         private val status: TextView = itemView.findViewById(R.id.serviceStatus)
@@ -31,7 +32,7 @@ class ServiceAdapter :
         private val latency: TextView = itemView.findViewById(R.id.serviceLatency)
         private val checks: TextView = itemView.findViewById(R.id.serviceChecks)
 
-        fun bind(item: TargetWithChecks) {
+        fun bind(item: TargetWithChecks, onServiceClick: (Long) -> Unit) {
             val enabledChecks = item.checks.filter { it.enabled }
             val displayedChecks = enabledChecks.ifEmpty { item.checks }
             val context = itemView.context
@@ -54,6 +55,10 @@ class ServiceAdapter :
             status.text = "●"
             status.contentDescription = context.getString(R.string.service_status_unknown)
             latency.text = context.getString(R.string.response_time_missing)
+
+            itemView.setOnClickListener {
+                onServiceClick(item.target.id)
+            }
         }
 
         private fun MonitorTargetType.toDisplayName(context: android.content.Context): String =

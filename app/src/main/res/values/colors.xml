@@ -2,4 +2,6 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="service_button">#2D5B9A</color>
+    <color name="service_status_unknown">#8290A3</color>
 </resources>

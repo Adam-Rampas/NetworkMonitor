@@ -5,6 +5,7 @@ import androidx.room.Dao
 import androidx.room.Embedded
 import androidx.room.Insert
 import androidx.room.Query
+import androidx.room.Transaction
 import kotlinx.coroutines.flow.Flow
 
 data class EnabledMonitorCheck(
@@ -38,6 +39,10 @@ interface MonitoringDao {
         """
     )
     suspend fun getEnabledChecks(): List<EnabledMonitorCheck>
+
+    @Transaction
+    @Query("SELECT * FROM targets WHERE enabled = 1 ORDER BY name")
+    fun observeTargetsWithChecks(): Flow<List<TargetWithChecks>>
 
     @Query(
         """

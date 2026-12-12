@@ -3,7 +3,7 @@
     <string name="target_name_hint">Název služby</string>
     <string name="address_hint">URL nebo hostname, např. https://www.kiv.zcu.cz</string>
     <string name="interval_hint">Interval v minutách</string>
-    <string name="http_check">HTTP/HTTPS</string>
+    <string name="http_check">HTTP</string>
     <string name="ping_check">Ping</string>
     <string name="dns_check">DNS</string>
     <string name="save_target">Uložit službu</string>
@@ -21,5 +21,8 @@
     <string name="measurement_result">%1$s — %2$s, odezva: %3$s, síť: %4$s</string>
     <string name="response_time_value">%1$.1f ms</string>
     <string name="response_time_missing">nezměřena</string>
+    <string name="service_no_address">Adresa není nastavena</string>
+    <string name="service_checks_disabled">Kontroly vypnuté</string>
+    <string name="service_status_unknown">Stav zatím neznámý</string>
     <string name="screen_placeholder">%1$s\nObsah obrazovky zatím není doplněn.</string>
 </resources>

@@ -17,10 +17,10 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.appbar.MaterialToolbar
 import com.google.android.material.bottomnavigation.BottomNavigationView
+import com.google.android.material.textfield.MaterialAutoCompleteTextView
 import cz.czu.networkmonitor.data.local.MonitoringDatabase
 import cz.czu.networkmonitor.ui.services.ServiceAdapter
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.launch
 
 class MainActivity : AppCompatActivity() {
@@ -117,6 +117,10 @@ class MainActivity : AppCompatActivity() {
         addServiceView.findViewById<View>(R.id.cancelAddServiceButton).setOnClickListener {
             showServicesScreen()
         }
+
+        val intervalInput = addServiceView.findViewById<MaterialAutoCompleteTextView>(R.id.serviceIntervalInput)
+        intervalInput.setSimpleItems(R.array.monitoring_intervals)
+        intervalInput.setText(resources.getStringArray(R.array.monitoring_intervals)[0], false)
     }
 
     private fun showServicesScreen() {

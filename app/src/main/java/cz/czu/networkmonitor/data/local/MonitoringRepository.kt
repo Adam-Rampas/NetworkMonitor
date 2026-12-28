@@ -2,10 +2,30 @@ package cz.czu.networkmonitor.data.local
 
 import androidx.room.withTransaction
 import cz.czu.networkmonitor.monitoring.MonitorResult
+import kotlinx.coroutines.flow.Flow
 
 class MonitoringRepository(
     private val database: MonitoringDatabase
 ) {
+    private val dao = database.monitoringDao()
+
+    fun observeTargetsWithChecks(): Flow<List<TargetWithChecks>> =
+        dao.observeTargetsWithChecks()
+
+    fun observeTargets(): Flow<List<TargetEntity>> =
+        dao.observeTargets()
+
+    fun observeTargetWithChecks(targetId: Long): Flow<TargetWithChecks?> =
+        dao.observeTargetWithChecks(targetId)
+
+    fun observeLatestMeasurementsForTarget(targetId: Long): Flow<List<MeasurementEntity>> =
+        dao.observeLatestMeasurementsForTarget(targetId)
+
+    fun observeMeasurementHistoryForTargetSince(
+        targetId: Long,
+        fromTimestamp: Long
+    ): Flow<List<MeasurementHistoryRecord>> =
+        dao.observeMeasurementHistoryForTargetSince(targetId, fromTimestamp)
 
     /**
      * přidá výsledek kontroly do databáze

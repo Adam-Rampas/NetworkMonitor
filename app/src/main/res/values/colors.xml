@@ -7,4 +7,7 @@
     <color name="detail_text_primary">#17243A</color>
     <color name="detail_text_secondary">#64748B</color>
     <color name="detail_divider">#E1E6EF</color>
+    <color name="detail_status_available">#2E7D32</color>
+    <color name="detail_status_unavailable">#C62828</color>
+    <color name="detail_status_warning">#B7791F</color>
 </resources>

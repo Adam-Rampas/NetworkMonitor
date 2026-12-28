@@ -2,6 +2,7 @@ package cz.czu.networkmonitor.monitoring
 
 import cz.czu.networkmonitor.data.local.MonitoringDao
 import cz.czu.networkmonitor.data.local.MonitoringRepository
+import cz.czu.networkmonitor.data.local.MonitorCheckEntity
 import kotlinx.coroutines.CancellationException
 
 /**
@@ -16,14 +17,21 @@ class MonitoringRunner(
     /**
      * spustí všechny povolené kontroly a uloží výsledky do databáze
      */
-    suspend fun runEnabledChecks(): List<MonitorResult> {
+    suspend fun runEnabledChecks(): List<MonitorResult> =
+        runChecks(dao.getEnabledChecks().map { it.check })
+
+    /**
+     * Spustí povolené kontroly jednoho cíle bez čekání na jeho interval.
+     */
+    suspend fun runChecksForTarget(targetId: Long): List<MonitorResult> =
+        runChecks(dao.getEnabledChecksForTarget(targetId))
+
+    private suspend fun runChecks(checks: List<MonitorCheckEntity>): List<MonitorResult> {
         //postupně uložit výsledky
         val results = mutableListOf<MonitorResult>()
 
-        //načteme všechny aktivní kontroly a projdeme je
-        for (entry in dao.getEnabledChecks()) {
-            val check = entry.check
-
+        //projdeme aktivní kontroly
+        for (check in checks) {
             //z výsledku kontroly vytvoříme objekt
             val result = try {
                 engine.check(

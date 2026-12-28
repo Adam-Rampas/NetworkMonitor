@@ -15,6 +15,12 @@ data class EnabledMonitorCheck(
     val intervalMinutes: Int
 )
 
+data class MeasurementHistoryRecord(
+    @Embedded val measurement: MeasurementEntity,
+    val targetId: Long,
+    val targetName: String
+)
+
 @Dao
 interface MonitoringDao {
     @Insert
@@ -40,6 +46,17 @@ interface MonitoringDao {
     )
     suspend fun getEnabledChecks(): List<EnabledMonitorCheck>
 
+    @Query(
+        """
+        SELECT mc.*
+        FROM monitor_checks AS mc
+        INNER JOIN targets AS t ON t.id = mc.targetId
+        WHERE mc.enabled = 1 AND t.enabled = 1 AND t.id = :targetId
+        ORDER BY mc.id
+        """
+    )
+    suspend fun getEnabledChecksForTarget(targetId: Long): List<MonitorCheckEntity>
+
     @Transaction
     @Query("SELECT * FROM targets WHERE enabled = 1 ORDER BY name")
     fun observeTargetsWithChecks(): Flow<List<TargetWithChecks>>
@@ -60,4 +77,40 @@ interface MonitoringDao {
         checkId: Long,
         limit: Int
     ): Flow<List<MeasurementEntity>>
+
+    @Query(
+        """
+        SELECT m.*
+        FROM measurements AS m
+        INNER JOIN monitor_checks AS mc ON mc.id = m.monitorCheckId
+        WHERE mc.targetId = :targetId
+          AND NOT EXISTS (
+              SELECT 1
+              FROM measurements AS newer
+              WHERE newer.monitorCheckId = m.monitorCheckId
+                AND (
+                    newer.timestamp > m.timestamp
+                    OR (newer.timestamp = m.timestamp AND newer.id > m.id)
+                )
+          )
+        ORDER BY m.monitorCheckId
+        """
+    )
+    fun observeLatestMeasurementsForTarget(targetId: Long): Flow<List<MeasurementEntity>>
+
+    @Query(
+        """
+        SELECT m.*, mc.targetId AS targetId, t.name AS targetName
+        FROM measurements AS m
+        INNER JOIN monitor_checks AS mc ON mc.id = m.monitorCheckId
+        INNER JOIN targets AS t ON t.id = mc.targetId
+        WHERE mc.targetId = :targetId
+          AND m.timestamp >= :fromTimestamp
+        ORDER BY m.timestamp, m.id
+        """
+    )
+    fun observeMeasurementHistoryForTargetSince(
+        targetId: Long,
+        fromTimestamp: Long
+    ): Flow<List<MeasurementHistoryRecord>>
 }

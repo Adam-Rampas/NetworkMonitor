@@ -48,6 +48,26 @@ interface MonitoringDao {
 
     @Query(
         """
+        SELECT mc.*, t.name AS targetName, t.intervalMinutes AS intervalMinutes
+        FROM monitor_checks AS mc
+        INNER JOIN targets AS t ON t.id = mc.targetId
+        WHERE mc.enabled = 1
+          AND t.enabled = 1
+          AND COALESCE(
+              (
+                  SELECT MAX(m.timestamp)
+                  FROM measurements AS m
+                  WHERE m.monitorCheckId = mc.id
+              ),
+              0
+          ) <= :currentTimeMillis - t.intervalMinutes * 60000
+        ORDER BY t.id, mc.id
+        """
+    )
+    suspend fun getDueEnabledChecks(currentTimeMillis: Long): List<EnabledMonitorCheck>
+
+    @Query(
+        """
         SELECT mc.*
         FROM monitor_checks AS mc
         INNER JOIN targets AS t ON t.id = mc.targetId

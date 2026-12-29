@@ -21,6 +21,12 @@ class MonitoringRunner(
         runChecks(dao.getEnabledChecks().map { it.check })
 
     /**
+     * Spustí kontroly, kterým podle posledního měření uplynul interval cíle.
+     */
+    suspend fun runDueChecks(currentTimeMillis: Long = System.currentTimeMillis()): List<MonitorResult> =
+        runChecks(dao.getDueEnabledChecks(currentTimeMillis).map { it.check })
+
+    /**
      * Spustí povolené kontroly jednoho cíle bez čekání na jeho interval.
      */
     suspend fun runChecksForTarget(targetId: Long): List<MonitorResult> =
@@ -51,8 +57,7 @@ class MonitoringRunner(
                     networkPerimeter = NetworkPerimeter.UNKNOWN,
                     responseTimeMs = null,
                     timeStamp = System.currentTimeMillis(),
-                    errorMessage = "Kontrolu se nepodařilo provést: " +
-                        (e.message ?: e.javaClass.simpleName)
+                    errorMessage = "Kontrolu se nepodařilo provést: " + (e.message ?: e.javaClass.simpleName)
                 )
             }
 

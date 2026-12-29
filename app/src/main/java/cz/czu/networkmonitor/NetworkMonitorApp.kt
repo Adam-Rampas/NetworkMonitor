@@ -36,6 +36,7 @@ import cz.czu.networkmonitor.ui.services.ServicesScreen
 import cz.czu.networkmonitor.ui.services.ServicesViewModel
 import cz.czu.networkmonitor.ui.history.HistoryScreen
 import cz.czu.networkmonitor.ui.history.HistoryViewModel
+import cz.czu.networkmonitor.monitoring.MonitoringWorkScheduler
 import kotlinx.coroutines.flow.collect
 
 private data class MainTab(
@@ -73,6 +74,7 @@ fun NetworkMonitorApp(
                     addingService = false
                     selectedTargetId = null
                     selectedTab = 1
+                    MonitoringWorkScheduler.enqueueDueChecks(context)
                     snackbarHostState.showSnackbar(
                         context.getString(R.string.target_saved, event.name, event.id)
                     )
